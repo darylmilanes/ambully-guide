@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinoy Bully Guide | The Comprehensive Manual</title>
+    <link rel="icon" type="image/png" href="image.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- THEME CONFIGURATION --- */
+        :root {
+            --primary: #FFB703;
+            --secondary: #FB8500;
+            --bg-color: #0f172a; /* Deep Slate */
+            --glass: rgba(30, 41, 59, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: #f1f5f9;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* --- GLASSMORPHISM CARDS --- */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 41, 59, 0.7);
+            border-color: rgba(255, 183, 3, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Hover Effect: Shine Sweep */
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transform: skewX(-25deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+        .glass-card:hover::after {
+            left: 150%;
+            transition: 0.7s ease-in-out;
+        }
+
+        /* --- TYPOGRAPHY & GRADIENTS --- */
+        .text-gradient {
+            background: linear-gradient(to right, #FFB703, #FB8500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            letter-spacing: -0.02em;
+        }
+
+        /* --- ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            margin-top: -10px; 
+            box-shadow: 0 0 15px rgba(255, 183, 3, 0.5);
+            transition: transform 0.2s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 2px;
+        }
+
+        /* Responsive Grid Utilities */
+        .grid-responsive {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .grid-responsive { grid-template-columns: repeat(2, 1fr); }
+            .col-span-2-md { grid-column: span 2; }
+        }
+        @media (min-width: 1024px) {
+            .grid-responsive { grid-template-columns: repeat(3, 1fr); }
+            .col-span-3-lg { grid-column: span 3; }
+            .col-span-2-lg { grid-column: span 2; }
+        }
+        
+        /* List Styles */
+        .check-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .warn-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+        .warn-list li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            color: #ef4444;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Loading Overlay -->
+    <div id="loader" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900 transition-opacity duration-500">
+        <div class="flex flex-col items-center">
+            <div class="w-12 h-12 border-4 border-slate-700 border-t-[#FFB703] rounded-full animate-spin mb-4"></div>
+            <span class="text-[#FFB703] font-bold text-sm tracking-widest uppercase">Loading Guide</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="container mx-auto px-4 pt-12 max-w-6xl">
+
+        <!-- Hero Section -->
+        <section id="hero" class="text-center pb-12 reveal active col-span-3-lg">
+            <div class="relative w-72 h-72 mx-auto mb-8 group flex items-center justify-center">
+                <!-- Backlight for Black Image: Using a bright radial gradient to make black pixels pop -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-slate-200 via-white to-slate-200 rounded-full blur-[40px] opacity-70 group-hover:opacity-90 transition-opacity duration-500 scale-90"></div>
+                <div class="absolute inset-0 bg-[#FFB703] rounded-full blur-[80px] opacity-30 mix-blend-overlay"></div>
+                
+                <img src="image.png" alt="American Bully" class="w-full h-full object-contain relative z-10 drop-shadow-xl hover:scale-105 transition-transform duration-500">
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-4 text-white">
+                THE PINOY <span class="text-gradient">BULLY GUIDE</span>
+            </h1>
+            <div class="w-24 h-1 bg-[#FFB703] mx-auto rounded-full mb-6"></div>
+            <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+                The comprehensive, budget-smart manual specifically designed for first-time owners in the Philippines.
+            </p>
+        </section>
+
+        <!-- Grid Content Wrapper -->
+        <div class="grid-responsive">
+
+            <!-- 1. The Bully Temperament -->
+            <section class="glass-card p-8 reveal col-span-2-md col-span-2-lg">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="p-3 bg-indigo-500/10 rounded-xl text-indigo-400">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 5.68 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-7.32-.42-8.42z"></path></svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Understanding Your Bully</h2>
+                        <p class="text-sm text-slate-400">What to expect at 2 years old</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-bold text-[#FFB703] mb-2">Personality</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Contrary to their muscular look, American Bullies are gentle companions. They are often called "Velcro Dogs" because they want to be physically touching you at all times. At 2 years old, they are physically mature but may still have "puppy brain" moments.
+                        </p>
+                        <ul class="check-list">
+                            <li>Loyal and family-oriented</li>
+                            <li>Eager to please (highly trainable)</li>
+                            <li>Low to Medium prey drive</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#FFB703] mb-2">Energy Level</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            They are not marathon runners. They are "sprinters." They will have bursts of high energy for 15 minutes, followed by 3 hours of sleeping.
+                        </p>
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-white/5">
+                            <span class="block text-xs font-bold uppercase text-slate-500 mb-1">Warning</span>
+                            <p class="text-xs text-slate-300">Do not force them to run long distances, especially on hot pavement. Their heavy body structure puts stress on their joints.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Essential Buy List -->
+            <section class="glass-card p-8 reveal">
+                <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-full bg-[#FFB703] text-black flex items-center justify-center text-sm font-bold">1</span>
+                    Essential Gear
+                </h2>
+                <div class="space-y-4">
+                    <div class="group">
+                        <h4 class="font-bold text-white text-sm group-hover:text-[#FFB703] transition-colors">Heavy Duty Leash & Collar</h4>
+                        <p class="text-xs text-slate-400 mt-1">Wide collars (1.5-2 inches) are best to distribute pressure on their thick necks. Avoid choke chains if you are a beginner.</p>
+                    </div>
+                    <div class="w-full h-px bg-white/5"></div>
+                    <div class="group">
+                        <h4 class="font-bold text-white text-sm group-hover:text-[#FFB703] transition-colors">Stainless Steel Bowls</h4>
+                        <p class="text-xs text-slate-400 mt-1">Plastic harbors bacteria causing "chin acne." Stainless steel is easier to clean and lasts forever.</p>
+                    </div>
+                    <div class="w-full h-px bg-white/5"></div>
+                    <div class="group">
+                        <h4 class="font-bold text-white text-sm group-hover:text-[#FFB703] transition-colors">Rubber Curry Brush</h4>
+                        <p class="text-xs text-slate-400 mt-1">Best for short hair. It removes loose fur and massages the skin to produce natural oils.</p>
+                    </div>
+                    <div class="w-full h-px bg-white/5"></div>
+                    <div class="group">
+                        <h4 class="font-bold text-white text-sm group-hover:text-[#FFB703] transition-colors">Clip-on Fan</h4>
+                        <p class="text-xs text-slate-400 mt-1">If your dog sleeps in a crate or cage, a dedicated fan is non-negotiable in the Philippines.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Kibble Calculator -->
+            <section id="food-manager" class="glass-card p-8 reveal col-span-2-md bg-gradient-to-br from-slate-800/80 to-slate-900/80 border border-[#FFB703]/30 shadow-[0_0_20px_rgba(255,183,3,0.1)]">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Food Manager</h2>
+                        <p class="text-sm text-slate-400 mt-1">Manage budget without compromising health.</p>
+                    </div>
+                    <div class="bg-[#FFB703] text-black font-bold px-3 py-1 rounded text-xs">CALCULATOR</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <label class="text-slate-300">Dog Weight</label>
+                                <span id="weight-display" class="font-bold text-[#FFB703]">30 kg</span>
+                            </div>
+                            <input type="range" id="weight-slider" min="10" max="50" value="30" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <label class="text-slate-300">Budget Mode</label>
+                                <span id="budget-display" class="font-bold text-blue-400">Normal</span>
+                            </div>
+                            <input type="range" id="budget-slider" min="0" max="2" value="1" class="w-full">
+                            <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+                                <span>Pure Kibble</span>
+                                <span>50/50 Mix</span>
+                                <span>Budget Mix</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-800/50 p-3 rounded-lg border border-white/5">
+                            <p class="text-xs text-slate-400">
+                                <strong class="text-white">Note:</strong> This calculates the total daily amount. Divide this number by 2 for morning and evening meals.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/30 rounded-2xl p-6 border border-white/5 flex flex-col justify-center relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor" class="text-white"><path d="M21 4H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H3V6h18v12z"/><circle cx="12" cy="13" r="3"/></svg>
+                        </div>
+                        <div class="text-center mb-6 relative z-10">
+                            <span class="text-xs text-slate-400 uppercase tracking-widest block mb-1">Total Daily Intake</span>
+                            <div id="total-grams" class="text-4xl font-black text-white">5 Cups</div>
+                        </div>
+                        
+                        <div class="space-y-3 relative z-10">
+                            <div class="flex justify-between items-center p-3 bg-slate-700/30 rounded-xl">
+                                <span class="text-sm text-slate-300 font-medium">🐕 Dry Kibble</span>
+                                <span id="kibble-grams" class="font-bold text-[#FFB703]">2.5 Cups</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-700/30 rounded-xl">
+                                <span class="text-sm text-slate-300 font-medium">🍚 Toppers (Veg/Rice)</span>
+                                <span id="topper-grams" class="font-bold text-green-400">1.5 Cups</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- DOs and DON'Ts Section -->
+             <section class="glass-card p-8 reveal col-span-2-md col-span-3-lg">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="p-3 bg-teal-500/10 rounded-xl text-teal-400">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">The Golden Rules: Do's & Don'ts</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- DO's -->
+                    <div class="bg-green-500/5 rounded-2xl p-6 border border-green-500/20">
+                        <h3 class="text-lg font-bold text-green-400 mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            ALWAYS DO THIS
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-400 mt-1">✓</span>
+                                <p class="text-sm text-slate-300"><strong>Do socialize early.</strong> Let them meet respectful people and dogs so they remain friendly giants.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-400 mt-1">✓</span>
+                                <p class="text-sm text-slate-300"><strong>Do provide shade & water.</strong> The PH heat is their worst enemy. Fresh water must always be available.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-400 mt-1">✓</span>
+                                <p class="text-sm text-slate-300"><strong>Do clean their folds.</strong> Use baby wipes (unscented) on their face wrinkles to prevent fungal infections.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-green-400 mt-1">✓</span>
+                                <p class="text-sm text-slate-300"><strong>Do check the pavement.</strong> Put your hand on the road for 5 seconds. If it burns you, it burns their paws.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- DON'Ts -->
+                    <div class="bg-red-500/5 rounded-2xl p-6 border border-red-500/20">
+                        <h3 class="text-lg font-bold text-red-400 mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/></svg>
+                            NEVER DO THIS
+                        </h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400 mt-1">✕</span>
+                                <p class="text-sm text-slate-300"><strong>Don't use a choke chain lightly.</strong> Bullies have very sensitive windpipes. Use a harness or wide flat collar.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400 mt-1">✕</span>
+                                <p class="text-sm text-slate-300"><strong>Don't feed cooked bones.</strong> Leftover chicken bones from tinola/adobo splinter and puncture stomachs.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400 mt-1">✕</span>
+                                <p class="text-sm text-slate-300"><strong>Don't keep them outdoors 24/7.</strong> They are not guard dogs to be chained outside. They crave family time.</p>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-red-400 mt-1">✕</span>
+                                <p class="text-sm text-slate-300"><strong>Don't over-exercise.</strong> Bulky muscles + hot weather = heat stroke. 15 mins play is enough.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Nutrition Safety -->
+            <section class="glass-card p-8 reveal">
+                <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-full bg-[#FFB703] text-black flex items-center justify-center text-sm font-bold">4</span>
+                    Nutrition Safety
+                </h2>
+                
+                <div class="mb-6">
+                    <h4 class="font-bold text-red-400 text-sm mb-3">TOXIC FOODS</h4>
+                    <ul class="warn-list text-xs space-y-2">
+                        <li><strong>Cooked Bones:</strong> Splinter hazard.</li>
+                        <li><strong>Onions & Garlic:</strong> Causes anemia.</li>
+                        <li><strong>Chocolate:</strong> Heart failure risk.</li>
+                        <li><strong>Grapes/Raisins:</strong> Kidney failure risk.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-green-400 text-sm mb-3">SAFE BUDGET TOPPERS</h4>
+                    <ul class="check-list text-xs space-y-2">
+                        <li><strong>Boiled Kalabasa:</strong> Good for digestion.</li>
+                        <li><strong>Boiled Egg:</strong> Protein (1/day).</li>
+                        <li><strong>Malunggay:</strong> Vitamins.</li>
+                        <li><strong>VCO:</strong> Shiny coat.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 6. Grooming & Hygiene -->
+            <section class="glass-card p-8 reveal col-span-2-md">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="p-3 bg-teal-500/10 rounded-xl text-teal-400">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Grooming & Hygiene</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-slate-800/40 p-5 rounded-2xl border border-white/5">
+                        <h3 class="font-bold text-white mb-2">The Bathing Rule</h3>
+                        <p class="text-sm text-slate-400 mb-3">Don't over-bathe. Once a week or every 2 weeks is enough. Too much bathing strips natural oils and causes itchiness.</p>
+                        <p class="text-sm text-[#FFB703]"><strong>Pro Tip:</strong> Use <em>Madre de Cacao</em> soap. It is the cheapest and most effective anti-mange/anti-tick solution in the PH.</p>
+                    </div>
+
+                    <div class="bg-slate-800/40 p-5 rounded-2xl border border-white/5">
+                        <h3 class="font-bold text-white mb-2">Nail Care</h3>
+                        <p class="text-sm text-slate-400 mb-3">If you hear "click-click" on the tiles, they are too long. Long nails change the way the dog stands and can ruin their posture.</p>
+                        <p class="text-sm text-[#FFB703]"><strong>Schedule:</strong> Clip tips every 2 weeks. Be careful of the "quick" (the blood vessel inside the nail).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Health & Medical Schedule -->
+            <section class="glass-card p-8 reveal col-span-3-lg">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="p-3 bg-red-500/10 rounded-xl text-red-400">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Medical Maintenance (PH Context)</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Schedule (Redesigned Cards) -->
+                    <div class="col-span-1 md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Card 1 -->
+                        <div class="p-4 bg-green-500/5 rounded-2xl border border-green-500/20 hover:bg-green-500/10 transition-colors">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-white">Deworming</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Intestinal parasites are common.</p>
+                                </div>
+                                <span class="text-xs font-bold text-green-400 bg-green-400/10 px-2 py-1 rounded">3 Months</span>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="p-4 bg-blue-500/5 rounded-2xl border border-blue-500/20 hover:bg-blue-500/10 transition-colors">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-white">5-in-1 Vaccine</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Vs Parvo/Distemper.</p>
+                                </div>
+                                <span class="text-xs font-bold text-blue-400 bg-blue-400/10 px-2 py-1 rounded">Annual</span>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="p-4 bg-purple-500/5 rounded-2xl border border-purple-500/20 hover:bg-purple-500/10 transition-colors">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-white">Anti-Rabies</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Mandatory by law.</p>
+                                </div>
+                                <span class="text-xs font-bold text-purple-400 bg-purple-400/10 px-2 py-1 rounded">Annual</span>
+                            </div>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="p-4 bg-red-500/5 rounded-2xl border border-red-500/20 hover:bg-red-500/10 transition-colors">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-bold text-white">Heartworm</h4>
+                                    <p class="text-xs text-slate-400 mt-1">Mosquito prevention.</p>
+                                </div>
+                                <span class="text-xs font-bold text-red-400 bg-red-400/10 px-2 py-1 rounded">Monthly</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Red Flags -->
+                    <div class="col-span-1 bg-red-500/10 p-6 rounded-2xl border border-red-500/20">
+                        <h3 class="font-bold text-red-400 mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            Emergency Signs
+                        </h3>
+                        <p class="text-xs text-slate-300 mb-4">Go to the vet immediately if you see:</p>
+                        <ul class="text-xs text-slate-300 space-y-3 list-disc list-inside">
+                            <li><strong>Heat Stroke:</strong> Excessive panting, dark red gums.</li>
+                            <li><strong>Bloat:</strong> Swollen/hard stomach.</li>
+                            <li><strong>Lethargy:</strong> No movement for 24h.</li>
+                            <li><strong>Blood:</strong> In poop or urine.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+             <!-- 8. First Aid Kit -->
+             <section class="glass-card p-8 reveal">
+                <h2 class="text-xl font-bold text-white mb-6">Emergency Kit</h2>
+                <p class="text-xs text-slate-400 mb-4">Keep these in a specific box at home:</p>
+                <ul class="check-list text-sm space-y-2">
+                    <li><strong>Betadine:</strong> Cleaning wounds.</li>
+                    <li><strong>Gauze & Tape:</strong> Wrapping wounds.</li>
+                    <li><strong>Muzzle:</strong> Safety during pain.</li>
+                    <li><strong>Dextrose Powder:</strong> Dehydration.</li>
+                    <li><strong>Vet's Number:</strong> Saved on phone.</li>
+                </ul>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center border-t border-white/5 pt-8">
+            <p class="text-slate-500 text-sm">Pinoy <strong>Bully Guide</strong> &copy; 2026</p>
+            <p class="text-slate-600 text-xs mt-2">Always consult a licensed Veterinarian for medical advice.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- LOADER ---
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    triggerAnimations();
+                }, 500);
+            }, 800);
+        });
+
+        // --- CALCULATOR LOGIC ---
+        const weightSlider = document.getElementById('weight-slider');
+        const budgetSlider = document.getElementById('budget-slider');
+        
+        function updateCalculator() {
+            const weight = parseInt(weightSlider.value);
+            const budgetMode = parseInt(budgetSlider.value); // 0=Pure, 1=Mix, 2=Budget
+            
+            // Display Weight
+            document.getElementById('weight-display').innerText = weight + " kg";
+
+            // Display Budget Text
+            const budgetTexts = ["Pure Kibble", "50/50 Mix", "Super Budget"];
+            document.getElementById('budget-display').innerText = budgetTexts[budgetMode];
+
+            // Base Food Need (approx 2.5% bodyweight for adult bully)
+            // 30kg dog = 750g food total roughly
+            let totalFood = weight * 25; 
+
+            let kibbleRatio = 1;
+            let topperRatio = 0;
+
+            if (budgetMode === 1) { // 50/50 Mix
+                kibbleRatio = 0.6; // Kibble is nutrient dense
+                topperRatio = 0.4;
+            } else if (budgetMode === 2) { // Budget
+                kibbleRatio = 0.4;
+                topperRatio = 0.6; // More toppers (rice/veg)
+            }
+
+            const kGrams = Math.round(totalFood * kibbleRatio);
+            const tGrams = Math.round(totalFood * topperRatio);
+
+            // Conversion Factors (Approximate)
+            // Dry Kibble: ~110g per cup
+            // Cooked Rice/Squash: ~150g per cup
+            const kCups = (kGrams / 110).toFixed(1);
+            const tCups = (tGrams / 150).toFixed(1);
+            
+            // Calculate total cups simply by adding components
+            const totalCups = (parseFloat(kCups) + parseFloat(tCups)).toFixed(1);
+
+            document.getElementById('total-grams').innerText = totalCups + " Cups";
+            document.getElementById('kibble-grams').innerText = kCups + " cups (" + kGrams + "g)";
+            document.getElementById('topper-grams').innerText = tCups + " cups (" + tGrams + "g)";
+        }
+
+        weightSlider.addEventListener('input', updateCalculator);
+        budgetSlider.addEventListener('input', updateCalculator);
+        // Init
+        updateCalculator();
+
+
+        // --- SCROLL ANIMATIONS ---
+        function triggerAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach((el) => {
+                observer.observe(el);
+            });
+        }
+    </script>
+</body>
+</html>
